@@ -9,6 +9,7 @@ parameters = {
     "lat" : MY_LAT,
     "lon" : MY_LONG,
     "appid" :api_key,
+    "cnt" : 4,
 }
 
 response = requests.get(url="https://api.openweathermap.org/data/2.5/forecast", params=parameters)
@@ -16,3 +17,13 @@ response = requests.get(url="https://api.openweathermap.org/data/2.5/forecast", 
 response.raise_for_status()
 data = response.json()
 # print(data)
+# id = data["list"][0]["weather"][0]["id"]
+# print(id)
+
+for hour_data in data["list"]:
+    condition_code = hour_data["weather"][0]["id"]
+    if int(condition_code) < 700:
+        print("bring an ubrella")
+    else:
+        print("not bring an umbrella")
+
